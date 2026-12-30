@@ -10,12 +10,16 @@ import {
   SiReact,
   SiStreamlit,
   SiFlask,
+  SiFastapi,
+  SiPostgresql,
+  SiMongodb,
+  SiDocker,
   SiFigma,
   SiGithub,
   SiYolo,
 } from 'react-icons/si';
 import { TbSql } from 'react-icons/tb';
-import { RiFileExcel2Line } from 'react-icons/ri';
+import { VscAzure } from 'react-icons/vsc';
 import {
   FaBrain,
   FaTrophy,
@@ -66,6 +70,7 @@ import project1Img from './assets/project1.png';
 import project2Img from './assets/project2.png';
 import project3Img from './assets/project3.png';
 import omifyImg from './assets/omify.png';
+import manifestImg from './assets/manifest.png';
 import './App.css';
 
 /* ─── CUSTOM POTHOLE UI (REPLACING IMAGE) ─── */
@@ -235,41 +240,38 @@ function useParallax(disabled) {
 }
 
 /* ─── LOGO — custom OM SONI monogram ─── */
-function Logo({ size = 40 }) {
-  // We use a wider viewBox for the custom "om" cursive logo
-  const w = size * 2.2;
-  const h = size * 1.1;
+function Logo({ size = 28 }) {
+  const h = size;
+  const w = Number(((size * 100) / 170).toFixed(2));
   return (
-    <svg width={w} height={h} viewBox="0 0 80 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" className="animated-logo-svg">
-      <defs>
-        <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#C59E59" />
-          <stop offset="25%" stopColor="#F9E596" />
-          <stop offset="50%" stopColor="#C59E59" />
-          <stop offset="75%" stopColor="#F9E596" />
-          <stop offset="100%" stopColor="#C59E59" />
-        </linearGradient>
-        <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="2" result="blur" />
-          <feComposite in="SourceGraphic" in2="blur" operator="over" />
-        </filter>
-      </defs>
-      <path
-        className="om-path"
-        d="M 27,13 
-           A 11,11 0 1,0 29,25 
-           C 32,25 35,24 35,20 
-           A 9,9 0 0,1 53,20 
-           L 53,29 
-           L 53,20 
-           A 9,9 0 0,1 71,20 
-           L 71,29"
-        stroke="url(#goldGradient)"
-        strokeWidth="5.5"
+    <svg
+      width={w}
+      height={h}
+      viewBox="0 0 100 170"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className="animated-logo-svg"
+    >
+      <g
+        stroke="#f5f5f7"
+        strokeWidth="10.5"
         strokeLinecap="round"
         strokeLinejoin="round"
-        filter="url(#goldGlow)"
-      />
+      >
+        <path
+          className="om-path"
+          d="M 30 84.64 A 40 40 0 1 1 70 84.64"
+        />
+        <path
+          className="om-path"
+          d="M 30 132 L 30 50 A 20 20 0 0 1 70 50 L 70 132"
+        />
+        <path
+          className="om-path"
+          d="M 50 50 L 50 160"
+        />
+      </g>
     </svg>
   );
 }
@@ -292,41 +294,55 @@ function LiveClock() {
   return <span className="nav-clock">{time}</span>;
 }
 
-/* ─── DATA (verified only — sourced from resume) ─── */
+/* ─── DATA (verified only — sourced from updated resume) ─── */
 const PROJECTS = [
   {
     id: 1,
-    title: 'Health Lock - Blockchain Medical Records',
-    subtitle: 'Immutable Decentralized Ledger for Sensitive Patient Records',
-    cat: 'SUNHACKS-2025 · DATA SECURITY',
+    title: 'Manifest – AI Collaborative Whiteboard',
+    subtitle: 'Real-Time Collaborative Whiteboard with AI Diagram Understanding',
+    cat: 'Personal Project · 2026',
+    stack: ['React', 'Konva · Yjs', 'FastAPI', 'Gemini Vision', 'OpenCV', 'PostgreSQL', 'Docker'],
+    img: manifestImg,
+    icon: '📐',
+    themeColor: '#fb923c',
+    themeBg: 'rgba(249, 115, 22, 0.15)',
+    glowColor: 'rgba(249, 115, 22, 0.25)',
+    mockupUrl: 'https://manifest-board.app',
+    detail: '• Built a real-time collaborative whiteboard turning hand-drawn diagrams into validated SQL schemas using React, Konva, and Yjs WebSockets with mobile touch, CNN ink snapping (NumPy), OCR (Tesseract.js), and photo-to-diagram conversion via OpenCV & Gemini Vision.\n\n• Engineered a FastAPI backend that infers keys and 1:N / N:M tables, validates SQL via execution, and answers natural-language queries; deployed with Docker on PostgreSQL (Neon).',
+  },
+  {
+    id: 2,
+    title: 'RoadEye – AI Pothole Detection',
+    subtitle: 'AI Pothole Detection Using Machine Learning',
+    cat: 'Smart India Hackathon 2025 · Dec 2025',
+    stack: ['YOLOv8', 'Python', 'OpenCV', 'PyTorch', 'Flask', 'Google OAuth'],
+    img: project1Img,
+    imgComponent: <PotholeUI />,
+    icon: '🛣️',
+    themeColor: '#22d3ee',
+    themeBg: 'rgba(6, 182, 212, 0.15)',
+    glowColor: 'rgba(6, 182, 212, 0.25)',
+    mockupUrl: 'https://roadeye-ai.gov.in/live',
+    detail: '• Built a real-time web platform using YOLOv8, Python, OpenCV, and PyTorch to detect potholes from images, video, and webcam feeds with centroid-based tracking to eliminate duplicate detections.\n\n• Integrated automated reporting with location and severity details, Google OAuth, an analytics dashboard, and email-based complaint routing to municipal authorities.',
+  },
+  {
+    id: 3,
+    title: 'MediKey – Blockchain Medical Data Security',
+    subtitle: 'Blockchain-Based Medical Data Security System',
+    cat: 'SUNHACKS 2025 · Hack With India · Aug 2025',
     stack: ['Blockchain', 'Encryption', 'React', 'Data Security'],
     img: project2Img,
     icon: '🔐',
     themeColor: '#60a5fa',
     themeBg: 'rgba(59, 130, 246, 0.15)',
     glowColor: 'rgba(59, 130, 246, 0.25)',
-    mockupUrl: 'https://healthlock.chain/records',
-    detail: 'A secure health-record management system built for the medical department, using blockchain technology to store and protect patient data through immutable, decentralized ledger entries. Implements end-to-end encryption so only authorized personnel can access sensitive records, eliminating tampering risk and supporting medical data privacy standards.',
+    mockupUrl: 'https://medikey.chain/records',
+    detail: '• Developed a secure health record management system for the medical department using blockchain technology to store and protect patient data with immutable, decentralized ledger entries.\n\n• Implemented end-to-end encryption, ensuring only authorized personnel can access sensitive patient records, eliminating data tampering risks and ensuring privacy compliance.',
   },
   {
-    id: 2,
-    title: 'AI Pothole Detection',
-    subtitle: 'Real-Time Computer Vision & Hazard Analytics Platform',
-    cat: 'Smart India Hackathon 2025 · Winner',
-    stack: ['YOLOv8', 'Python', 'OpenCV', 'PyTorch', 'Flask'],
-    img: project1Img, // Fallback image just in case
-    imgComponent: <PotholeUI />,
-    icon: '🛣️',
-    themeColor: '#22d3ee',
-    themeBg: 'rgba(6, 182, 212, 0.15)',
-    glowColor: 'rgba(6, 182, 212, 0.25)',
-    mockupUrl: 'https://pothole-ai.gov.in/live',
-    detail: 'A real-time web platform built with YOLOv8, Python, OpenCV, and PyTorch to detect potholes from images, video, and webcam feeds, using centroid-based tracking to eliminate duplicate detections. Integrated automated reporting with location and severity details, Google OAuth, an analytics dashboard, and email-based complaint routing to municipal authorities.',
-  },
-  {
-    id: 3,
-    title: 'OMIFY – Music Streaming Web App with ML Recommendations',
-    subtitle: 'Personal Spotify-Inspired Sound System with AI Clustering',
+    id: 4,
+    title: 'Omify – Music Streaming Web App',
+    subtitle: 'Personal Spotify-Inspired Streaming App with ML Recommendations',
     cat: 'Personal Project · 2025',
     stack: ['React', 'Machine Learning', 'MusicBrainz API', 'Audio Streaming', 'Clustering'],
     img: omifyImg,
@@ -337,43 +353,51 @@ const PROJECTS = [
     glowColor: 'rgba(34, 197, 94, 0.25)',
     mockupUrl: 'https://omify-pearl.vercel.app',
     detail: '• Built a personal Spotify-inspired music streaming web app hosting a self-curated library of my 1,098 favorite songs, featuring full playback, playlist creation, and search functionality.\n\n• Added ML recommendations: song clustering, daily mixes from the last 10 days of listening, and new-release suggestions via the MusicBrainz API.',
-  }
+  },
 ];
 
 const EXPERIENCE = [
   {
-    date: 'Apr 2026 – May 2026',
-    company: 'Trident Groups',
-    role: 'Field Data Collection Lead — Robot Training',
-    location: 'Narmadapuram, India',
-    desc: 'Operated the Magic Hat device to capture real-time worker motion on the factory floor, then structured and labelled motion-capture datasets to train robotic systems for industrial automation. Gained hands-on exposure to how platforms such as Kaggle and Oracle acquire and manage large-scale datasets.',
-    tags: ['Data Collection', 'Dataset Annotation', 'ML Pipelines', 'Industrial Robotics'],
+    date: 'June 2026 – September 2026',
+    company: 'QSpiders (JNTU Hyderabad)',
+    role: 'Data Analytics Intern',
+    location: 'Hyderabad, India',
+    desc: 'Used Python and Pandas to clean, transform, and analyze datasets, and built interactive dashboards in Power BI to turn raw data into business insights. Worked with APIs moving data between systems and production relational (SQL) and NoSQL (MongoDB) databases.',
+    tags: ['Python', 'Pandas', 'Power BI', 'SQL', 'MongoDB', 'APIs'],
   },
   {
-    date: 'Feb 2025 – Mar 2025',
+    date: 'April 2026 – May 2026',
+    company: 'Trident Group',
+    role: 'Field Data Collection Lead — Robot Training',
+    location: 'Narmadapuram, India',
+    desc: 'Operated the Magic Hat device (camera + voice sensor) to capture real-time worker motions on the factory floor, then structured and labeled motion-capture datasets to train robotic systems for industrial automation. Gained hands-on understanding of large-scale dataset management across platforms like Kaggle and Oracle.',
+    tags: ['Data Collection', 'Dataset Labeling', 'ML Pipelines', 'Industrial Robotics'],
+  },
+  {
+    date: 'February 2025 – March 2025',
     company: 'New Vision Pvt. Ltd.',
     role: 'Data Analytics Intern',
     location: 'Bhopal, India',
-    desc: 'Worked hands-on with core Python libraries — NumPy for numerical computation and Pandas for data cleaning, manipulation, and structured analysis. Built an understanding of large-scale dataset handling, including missing-value treatment, outlier handling, and the broader data science pipeline.',
-    tags: ['Python', 'NumPy', 'Pandas', 'Data Cleaning', 'Data Preprocessing'],
+    desc: 'Used NumPy and Pandas for numerical computation, data cleaning, and structured analysis, handling missing values, outliers, and unstructured data as part of the broader data science pipeline.',
+    tags: ['Python', 'NumPy', 'Pandas', 'Data Cleaning', 'Data Science Pipeline'],
   },
 ];
 
 const POSITIONS = [
   {
     date: '2023 – Present',
-    company: 'E-Cell, S.A.T.I.',
+    company: 'Entrepreneurship Cell (E-Cell), S.A.T.I.',
     role: 'Graphic Designing Lead',
     location: 'Vidisha, M.P.',
-    desc: "Designed all creatives for the National Entrepreneurship Challenge and secured All-India Rank 19 at E-Summit 2025, IIT Bombay.",
+    desc: 'Designed creatives for National Entrepreneurship Challenge; All-India Rank 19, E-Summit 2025, IIT Bombay.',
     tags: ['Figma', 'Canva', 'Branding', 'Event Design'],
   },
   {
     date: '2023 – Present',
-    company: 'Training & Placement Cell, S.A.T.I.',
+    company: 'Training and Placement Cell, S.A.T.I.',
     role: 'Technical Lead',
     location: 'Vidisha, M.P.',
-    desc: 'Spearheaded technical initiatives within the Placement Cell, successfully coordinating placement drives.',
+    desc: 'Spearheaded initiatives within the Training and Placement Cell, successfully coordinating placement drives.',
     tags: ['Coordination', 'Technical Lead'],
   },
 ];
@@ -385,7 +409,7 @@ const ACHIEVEMENTS = [
     title: 'Smart India Hackathon — Winner',
     org: 'Govt. of India · 2025',
     metric: '1ST PLACE',
-    desc: "India's biggest national-level hackathon — won at the college level with the AI pothole detection platform.",
+    desc: "Winner at the college level in the Smart India Hackathon, India's biggest national-level government hackathon (RoadEye).",
   },
   {
     num: '02',
@@ -401,7 +425,7 @@ const ACHIEVEMENTS = [
     title: 'Cummins Scholar',
     org: 'Cummins India · 2023',
     metric: 'TOP 32 / 5,000+',
-    desc: 'Selected among 32 of 5,000+ students for full fee coverage based on academic excellence and merit.',
+    desc: 'Selected among 32 of 5,000+ students for the Cummins Scholarship, covering college fees.',
   },
   {
     num: '04',
@@ -409,28 +433,27 @@ const ACHIEVEMENTS = [
     title: 'NCC — All India Thal Sainik Camp',
     org: 'IGC Raipur · National Cadet Corps',
     metric: '2X CADET',
-    desc: 'Attended the All India Thal Sainik Camp twice, demonstrating leadership, discipline, and teamwork.',
+    desc: 'Attended the All India Thal Sainik Camp, IGC Raipur, twice, demonstrating leadership, discipline, and teamwork at a national military training level.',
   },
 ];
 
-/* Skills — grouped exactly as verified: Data Analytics focus, supported by AI/DS */
+/* Skills — aligned strictly with updated resume */
 const SKILL_GROUPS = [
   {
-    label: 'Data Analytics',
-    items: ['SQL', 'Power BI', 'Excel', 'Data Analysis', 'Data Cleaning', 'Data Visualization'],
+    label: 'Languages, Libraries & CS Core',
+    items: ['Python', 'C++', 'C', 'C#', 'NumPy', 'Pandas', 'Matplotlib', 'OpenCV', 'NLTK', 'DSA', 'OOP', 'OS', 'DBMS'],
   },
   {
-    label: 'Programming & Data',
-    items: ['Python', 'Pandas', 'NumPy', 'MySQL', 'C++'],
+    label: 'Web & Backend Technologies',
+    items: ['React', 'FastAPI', 'Flask', 'Streamlit', 'REST APIs', 'HTML', 'CSS', 'Bootstrap'],
   },
   {
-    label: 'AI & Machine Learning',
-    items: ['Machine Learning', 'OpenCV', 'PyTorch', 'YOLOv8', 'NLTK'],
+    label: 'Databases, Cloud & Analytics',
+    items: ['SQL (300+ Queries)', 'MySQL', 'PostgreSQL', 'MongoDB', 'Power BI', 'Docker', 'Microsoft Azure', 'Git & GitHub', 'Figma', 'Canva'],
   },
 ];
 
-/* Flat technology card grid — reference-style "Technologies · Daily Stack".
-   Only real, resume-verified skills. */
+/* Flat technology card grid (18 cards = clean rows across 6/3/2 cols) */
 const skills = [
   { name: 'Python', icon: SiPython, color: '#3776AB' },
   { name: 'Power BI', icon: SiPowerbi, color: '#F2C811' },
@@ -438,10 +461,15 @@ const skills = [
   { name: 'NumPy', icon: SiNumpy, color: '#4DABCF' },
   { name: 'PyTorch', icon: SiPytorch, color: '#EE4C2C' },
   { name: 'OpenCV', icon: SiOpencv, color: '#5C3EE8' },
-  { name: 'React', icon: SiReact, color: '#61DAFB' },
-  { name: 'MySQL', icon: SiMysql, color: '#4479A1' },
+  { name: 'FastAPI', icon: SiFastapi, color: '#009688' },
   { name: 'Flask', icon: SiFlask, color: '#FFFFFF' },
+  { name: 'React', icon: SiReact, color: '#61DAFB' },
   { name: 'Streamlit', icon: SiStreamlit, color: '#FF4B4B' },
+  { name: 'PostgreSQL', icon: SiPostgresql, color: '#4169E1' },
+  { name: 'MySQL', icon: SiMysql, color: '#4479A1' },
+  { name: 'MongoDB', icon: SiMongodb, color: '#47A248' },
+  { name: 'Docker', icon: SiDocker, color: '#2496ED' },
+  { name: 'Azure', icon: VscAzure, color: '#0078D4' },
   { name: 'Figma', icon: SiFigma, color: '#F24E1E' },
   { name: 'GitHub', icon: SiGithub, color: '#FFFFFF' },
   { name: 'Canva', icon: SiCanva, color: '#00C4CC' },
@@ -450,10 +478,10 @@ const skills = [
 const TECH_CARDS = skills;
 
 const TICKER_ITEMS = [
-  'SQL', 'Power BI', 'Excel', 'Python', 'Pandas', 'NumPy',
-  'Machine Learning', 'OpenCV', 'PyTorch', 'Data Analysis',
-  'Data Visualization', 'Smart India Hackathon', 'IIT Bombay E-Summit',
-  'Cummins Scholar', 'NCC Cadet',
+  'SQL (300+ Queries)', 'Power BI', 'Python', 'Pandas', 'NumPy',
+  'FastAPI', 'PostgreSQL', 'MongoDB', 'Docker', 'Microsoft Azure',
+  'OpenCV', 'PyTorch', 'Manifest', 'RoadEye', 'MediKey', 'Omify',
+  'Smart India Hackathon', 'IIT Bombay E-Summit', 'Cummins Scholar', 'NCC Cadet',
 ];
 
 /* ─── TICKER ─── */
@@ -534,6 +562,9 @@ function IntroScreen({ onDone }) {
 
       {/* Main Glass Card */}
       <div className="intro-card">
+        {/* Brand Monogram */}
+        <div className="intro-logo-wrap"><Logo size={58} /></div>
+
         {/* Formal Status Badge */}
         <div className="intro-badge">
           <span className="intro-badge-pulse" />
@@ -701,7 +732,7 @@ export default function App() {
   const INSTAGRAM = 'https://www.instagram.com/__om_soni__08?igsh=aWZ2ZmozdjM5NG85';
   const EMAIL = 'omsoni2006456@gmail.com';
   const PHONE = '+91 9302496582';
-  const RESUME_URL = '/Om_Soni_Resume.pdf';
+  const RESUME_URL = '/Om_Soni_Resume.pdf?v=2026';
 
   useEffect(() => {
     const fn = () => setNavScrolled(window.scrollY > 60);
@@ -778,9 +809,9 @@ export default function App() {
   };
 
 
-return (
-  <>
-    <style>{`
+  return (
+    <>
+      <style>{`
         /* Removed Card Hanging Animation per request */
 
         /* Title Hover Animation */
@@ -814,490 +845,646 @@ return (
 
 
 
-    {/* INTRO */}
-    {!introShown && <IntroScreen onDone={() => setIntroShown(true)} />}
+      {/* INTRO */}
+      {!introShown && <IntroScreen onDone={() => setIntroShown(true)} />}
 
-    {/* ─── NAV ─── */}
-    <nav className={`nav ${navScrolled ? 'scrolled' : ''} nav-slide-in`}>
-      <div className="nav-fluid-inner">
-        <div className="nav-left-zone">
-          <div className="nav-brand">
-            <div className="nav-brand-icon"><Logo size={16} /></div>
-            <span>OM SONI <span style={{ opacity: 0.5, fontWeight: 400 }}>· DATA ANALYTICS</span></span>
-          </div>
-          <LiveClock />
-        </div>
-
-        <div className="nav-right-links">
-          {[['home', 'Home'], ['about', 'About'], ['skills', 'Skills'], ['work', 'Showcase'], ['contact', 'Contact']].map(([id, label]) => (
-            <a key={id} href={`#${id}`} onClick={(e) => { e.preventDefault(); scrollTo(id); }}>
-              {label}
+      {/* ─── NAV ─── */}
+      <nav className={`nav ${navScrolled ? 'scrolled' : ''} nav-slide-in`}>
+        <div className="nav-fluid-inner">
+          <div className="nav-left-zone">
+            <a href="#home" className="nav-brand" onClick={(e) => { e.preventDefault(); scrollTo('home'); }} title="Back to Top">
+              <div className="nav-brand-icon"><Logo size={44} /></div>
+              <span>OM SONI <span style={{ opacity: 0.5, fontWeight: 400 }}>· DATA ANALYTICS</span></span>
             </a>
-          ))}
-        </div>
-
-        {/* Hamburger — mobile only */}
-        <button
-          className={`nav-hamburger ${menuOpen ? 'open' : ''}`}
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
-        >
-          <span /><span /><span />
-        </button>
-      </div>
-    </nav>
-
-    {/* ─── MOBILE NAV DRAWER ─── */}
-    {menuOpen && (
-      <div className="mobile-nav-overlay" onClick={() => setMenuOpen(false)}>
-        <nav className="mobile-nav-drawer" onClick={e => e.stopPropagation()}>
-          <div className="mobile-nav-header">
-            <span className="mobile-nav-brand">OM SONI</span>
-            <button className="mobile-nav-close" onClick={() => setMenuOpen(false)} aria-label="Close menu">✕</button>
+            <LiveClock />
           </div>
-          <ul className="mobile-nav-links">
+
+          <div className="nav-right-links">
             {[['home', 'Home'], ['about', 'About'], ['skills', 'Skills'], ['work', 'Showcase'], ['contact', 'Contact']].map(([id, label]) => (
-              <li key={id}>
-                <a href={`#${id}`} onClick={(e) => { e.preventDefault(); setMenuOpen(false); setTimeout(() => scrollTo(id), 80); }}>
-                  {label}
-                  <span className="mobile-nav-arrow">→</span>
-                </a>
-              </li>
+              <a key={id} href={`#${id}`} onClick={(e) => { e.preventDefault(); scrollTo(id); }}>
+                {label}
+              </a>
             ))}
-          </ul>
-          <div className="mobile-nav-footer">
-            <a href={`mailto:${EMAIL}`} className="mobile-nav-email">{EMAIL}</a>
-          </div>
-        </nav>
-      </div>
-    )}
-
-    {/* ─── HERO ─── */}
-    <section id="home" className="hero">
-      <div className="hero-fluid-inner">
-        {/* Left Content Column */}
-        <div className="hero-left-content">
-          <div className="hero-badge formal-animate-1">
-            <span>DATA ANALYTICS &amp; AI ENGINEER</span>
           </div>
 
-          <div className="hero-main-name formal-animate-2">OM SONI</div>
-
-          <h1 className="hero-left-title formal-animate-3">
-            <span>DATA ANALYTICS &amp; AI / </span>
-            <span className="accent-text">DATA SCIENCE.</span>
-          </h1>
-
-          <p className="hero-left-tagline formal-animate-4">
-            Turning raw data into clear, reliable<br />
-            <strong>insights and decisions.</strong>
-          </p>
-
-          <div className="hero-btn-row formal-animate-5">
-            <button ref={viewWorkBtnRef} className="hero-pill-btn hero-pill-primary" onClick={() => scrollTo('work')}>
-              VIEW MY WORK ↗
-            </button>
-            <a ref={resumeBtnRef} href="/Om_Soni_Resume.pdf" download className="hero-pill-btn hero-pill-ghost">
-              DOWNLOAD RESUME
-            </a>
-          </div>
+          {/* Hamburger — mobile only */}
+          <button
+            className={`nav-hamburger ${menuOpen ? 'open' : ''}`}
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+          >
+            <span /><span /><span />
+          </button>
         </div>
+      </nav>
 
-        {/* Right Side: Full-Bleed Photo Zone */}
-        <div className="hero-right-photo-zone" ref={heroPhotoRef}>
-          <img src={omPhotoHero} alt="Om Soni" />
+      {/* ─── MOBILE NAV DRAWER ─── */}
+      {menuOpen && (
+        <div className="mobile-nav-overlay" onClick={() => setMenuOpen(false)}>
+          <nav className="mobile-nav-drawer" onClick={e => e.stopPropagation()}>
+            <div className="mobile-nav-header">
+              <span className="mobile-nav-brand"><Logo size={34} /><span>OM SONI</span></span>
+              <button className="mobile-nav-close" onClick={() => setMenuOpen(false)} aria-label="Close menu">✕</button>
+            </div>
+            <ul className="mobile-nav-links">
+              {[['home', 'Home'], ['about', 'About'], ['skills', 'Skills'], ['work', 'Showcase'], ['contact', 'Contact']].map(([id, label]) => (
+                <li key={id}>
+                  <a href={`#${id}`} onClick={(e) => { e.preventDefault(); setMenuOpen(false); setTimeout(() => scrollTo(id), 80); }}>
+                    {label}
+                    <span className="mobile-nav-arrow">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="mobile-nav-footer">
+              <a href={`mailto:${EMAIL}`} className="mobile-nav-email">{EMAIL}</a>
+            </div>
+          </nav>
         </div>
-      </div>
-    </section>
+      )}
 
-    {/* TICKER BELT */}
-    <Ticker />
-
-    {/* ─── ABOUT — BIG TITLE + ID CARD ─── */}
-    <section id="about" className="about-section">
-      <div className="container">
-        <div className="about-layout">
-          {/* Left: text */}
-          <div className="about-left" data-reveal="down">
-            <div className="about-big-title">
-              Data<br />
-              <span className="dim">Analytics</span>
+      {/* ─── HERO ─── */}
+      <section id="home" className="hero">
+        <div className="hero-fluid-inner">
+          {/* Left Content Column */}
+          <div className="hero-left-content">
+            <div className="hero-badge formal-animate-1">
+              <span>DATA ANALYTICS &amp; AI ENGINEER</span>
             </div>
 
-            <p className="about-body-text">
-              B.Tech <strong>Artificial Intelligence &amp; Data Science</strong> at SATI Vidisha (GPA 8.10 / 10.0).
-              I work with <strong>SQL, Power BI, Excel and Python</strong> to clean, analyze, and visualize data,
-              and apply Python-based ML tooling to real-world problems.
-              SIH Winner · AIR 19 IIT Bombay · Cummins Scholar · NCC Cadet.
+            <div className="hero-main-name formal-animate-2">OM SONI</div>
+
+            <h1 className="hero-left-title formal-animate-3">
+              <span>DATA ANALYTICS &amp; AI / </span>
+              <span className="accent-text">DATA SCIENCE.</span>
+            </h1>
+
+            <p className="hero-left-tagline formal-animate-4">
+              Turning raw data into clear, reliable<br />
+              <strong>insights and decisions.</strong>
             </p>
 
-            <div className="about-tech-pills">
-              {['SQL', 'Power BI', 'Excel', 'Python', 'Pandas', 'NumPy', 'Machine Learning'].map((t) => (
-                <span className="tech-pill" key={t}>{t}</span>
-              ))}
-            </div>
-
-            <div className="about-buttons">
-              <button
-                className="btn-outline-red"
-                onClick={() => setShowCard(!showCard)}
-              >
-                {showCard ? 'HIDE CARD' : 'SHOW CARD'}
+            <div className="hero-btn-row formal-animate-5">
+              <button ref={viewWorkBtnRef} className="hero-pill-btn hero-pill-primary" onClick={() => scrollTo('work')}>
+                VIEW MY WORK ↗
               </button>
-              <button
-                className="btn-solid-dark"
-                onClick={() => setAboutOpen(true)}
-              >
-                ABOUT ME
-              </button>
+              <a ref={resumeBtnRef} href={RESUME_URL} download="Om_Soni_Resume.pdf" className="hero-pill-btn hero-pill-ghost">
+                DOWNLOAD RESUME
+              </a>
             </div>
           </div>
 
-          {/* Right: hanging ID card */}
-          <div className={`about-right ${showCard ? '' : 'card-hidden'}`} data-reveal="right">
-            <div className="id-card-container">
-              <div className="id-card-string" />
-              <div className="id-card-clip">
-                <div className="id-card-top-hole" />
+          {/* Right Side: Full-Bleed Photo Zone */}
+          <div className="hero-right-photo-zone" ref={heroPhotoRef}>
+            <img src={omPhotoHero} alt="Om Soni" />
+          </div>
+        </div>
+      </section>
+
+      {/* TICKER BELT */}
+      <Ticker />
+
+      {/* ─── ABOUT — BIG TITLE + ID CARD ─── */}
+      <section id="about" className="about-section">
+        <div className="container">
+          <div className="about-layout">
+            {/* Left: text */}
+            <div className="about-left" data-reveal="down">
+              <div className="about-big-title">
+                Data<br />
+                <span className="dim">Analytics</span>
               </div>
-              <div className="id-card">
-                <div className="id-card-top">
+
+              <p className="about-body-text">
+                B.Tech <strong>Artificial Intelligence &amp; Data Science</strong> at SATI Vidisha (GPA 8.10 / 10.0).
+                I work with <strong>SQL (300+ queries), Power BI, Python, PostgreSQL &amp; MongoDB</strong> to clean, analyze, and visualize data,
+                and build production AI &amp; full-stack systems with FastAPI, React, OpenCV &amp; Docker.
+                SIH Winner · AIR 19 IIT Bombay · Cummins Scholar · NCC Cadet.
+              </p>
+
+              <div className="about-tech-pills">
+                {['SQL', 'Power BI', 'Python', 'Pandas', 'FastAPI', 'PostgreSQL', 'MongoDB', 'Docker'].map((t) => (
+                  <span className="tech-pill" key={t}>{t}</span>
+                ))}
+              </div>
+
+              <div className="about-buttons">
+                <button
+                  className="btn-outline-red"
+                  onClick={() => setShowCard(!showCard)}
+                >
+                  {showCard ? 'HIDE CARD' : 'SHOW CARD'}
+                </button>
+                <button
+                  className="btn-solid-dark"
+                  onClick={() => setAboutOpen(true)}
+                >
+                  ABOUT ME
+                </button>
+              </div>
+            </div>
+
+            {/* Right: hanging ID card */}
+            <div className={`about-right ${showCard ? '' : 'card-hidden'}`} data-reveal="right">
+              <div className="id-card-container">
+                <div className="id-card-string" />
+                <div className="id-card-clip">
                   <div className="id-card-top-hole" />
                 </div>
-                <img
-                  src={omPhoto}
-                  alt="Om Soni"
-                  className="id-card-photo"
-                />
-                <div className="id-card-info">
-                  <div className="id-card-org">SATI Vidisha · AI & DS</div>
-                  <div className="id-card-name-row">
-                    <div>
-                      <div className="id-card-label">Name</div>
-                      <div className="id-card-name">Om Soni</div>
-                      <div className="id-card-role">Data Analytics · AI & DS</div>
+                <div className="id-card">
+                  <div className="id-card-top">
+                    <div className="id-card-top-hole" />
+                  </div>
+                  <img
+                    src={omPhoto}
+                    alt="Om Soni"
+                    className="id-card-photo"
+                  />
+                  <div className="id-card-info">
+                    <div className="id-card-org">SATI Vidisha · AI & DS</div>
+                    <div className="id-card-name-row">
+                      <div>
+                        <div className="id-card-label">Name</div>
+                        <div className="id-card-name">Om Soni</div>
+                        <div className="id-card-role">Data Analytics · AI & DS</div>
+                      </div>
+                      <span style={{ fontSize: '1rem' }}>🤚</span>
                     </div>
-                    <span style={{ fontSize: '1rem' }}>🤚</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <div className="h-rule" />
+      <div className="h-rule" />
 
-    {/* ─── EDUCATION ─── */}
-    <section className="section">
-      <div className="container">
-        <div data-reveal style={{ textAlign: 'center', marginBottom: '8px' }}>
-          <div className="section-eyebrow">Education</div>
-          <h2 className="section-big-title">ACADEMIC BACKGROUND</h2>
-        </div>
+      {/* ─── EDUCATION ─── */}
+      <section className="section">
+        <div className="container">
+          <div data-reveal style={{ textAlign: 'center', marginBottom: '8px' }}>
+            <div className="section-eyebrow">Education</div>
+            <h2 className="section-big-title">ACADEMIC BACKGROUND</h2>
+          </div>
 
-        <div className="exp-list" data-reveal>
-          <div className="exp-item">
-            <div className="exp-left-col">
-              <div className="exp-date">Sept 2023 – June 2027</div>
-              <div className="exp-company">S.A.T.I. Vidisha, M.P.</div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--ink-3)', marginTop: '2px', fontFamily: 'var(--font-mono)' }}>
-                GPA: 8.10 / 10.0
+          <div className="exp-list" data-reveal>
+            <div className="exp-item">
+              <div className="exp-left-col">
+                <div className="exp-date">Sept 2023 – June 2027</div>
+                <div className="exp-company">S.A.T.I. Vidisha, M.P.</div>
+                <div style={{ fontSize: '0.72rem', color: 'var(--ink-3)', marginTop: '2px', fontFamily: 'var(--font-mono)' }}>
+                  GPA: 8.10 / 10.0
+                </div>
               </div>
-            </div>
-            <div>
-              <div className="exp-role">B.Tech — Artificial Intelligence &amp; Data Science</div>
-              <p className="exp-desc">
-                Samrat Ashok Technological Institute, Vidisha (M.P.). Focused coursework and project work
-                spanning data analytics, machine learning, and structured dataset analysis.
-              </p>
+              <div>
+                <div className="exp-role">B.Tech — Artificial Intelligence &amp; Data Science</div>
+                <p className="exp-desc">
+                  Samrat Ashok Technological Institute, Vidisha (M.P.). Focused coursework and project work
+                  spanning data analytics, machine learning, and structured dataset analysis.
+                </p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <div className="h-rule" />
+      <div className="h-rule" />
 
-    {/* ─── SKILLS / TECHNOLOGIES ─── */}
-    <section id="skills" className="section tech-section">
-      <div className="container">
-        <div data-reveal="down" style={{ textAlign: 'center', marginBottom: '8px' }}>
-          <div className="section-eyebrow">Skills</div>
-          <h2 className="section-big-title">WHAT I WORK WITH</h2>
-        </div>
+      {/* ─── SKILLS / TECHNOLOGIES ─── */}
+      <section id="skills" className="section tech-section">
+        <div className="container">
+          <div data-reveal="down" style={{ textAlign: 'center', marginBottom: '8px' }}>
+            <div className="section-eyebrow">Skills</div>
+            <h2 className="section-big-title">WHAT I WORK WITH</h2>
+          </div>
 
-        <div className="tech-count-eyebrow" data-reveal>
-          {skills.length} TECHNOLOGIES · DAILY STACK
-        </div>
+          <div className="tech-count-eyebrow" data-reveal>
+            {skills.length} TECHNOLOGIES · DAILY STACK
+          </div>
 
-        <div className="tech-card-grid" data-reveal>
-          {skills.map(({ name, icon: Icon, color }, i) => (
-            <div
-              className="tech-card skill-card"
-              key={name}
-              style={{ transitionDelay: `${(i % 12) * 0.05}s` }}
-            >
-              <span className="tech-card-icon">
-                <Icon size={40} color={color} />
-              </span>
-              <p className="tech-card-name">{name}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="skills-groups" data-reveal>
-          {SKILL_GROUPS.map((group, gi) => (
-            <div className="skills-group" key={group.label} style={{ transitionDelay: `${gi * 0.1}s` }}>
-              <div className="skills-group-label">{group.label}</div>
-              <div className="skills-group-pills">
-                {group.items.map((s) => (
-                  <span className="tech-pill" key={s}>{s}</span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <div className="h-rule" />
-
-    {/* ─── EXPERIENCE ─── */}
-    <section className="section">
-      <div className="container">
-        <div data-reveal style={{ textAlign: 'center', marginBottom: '8px' }}>
-          <div className="section-eyebrow">Experience</div>
-          <h2 className="section-big-title">WHERE I'VE WORKED</h2>
-        </div>
-
-        <div className="exp-list">
-          {EXPERIENCE.map((item, i) => (
-            <div className="exp-item" key={i} data-reveal style={{ transitionDelay: `${i * 0.1}s` }}>
-              <div className="exp-left-col">
-                <div className="exp-date">{item.date}</div>
-                <div className="exp-company">{item.company}</div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--ink-3)', marginTop: '2px', fontFamily: 'var(--font-mono)' }}>
-                  {item.location}
-                </div>
-              </div>
-              <div>
-                <div className="exp-role">{item.role}</div>
-                <p className="exp-desc">{item.desc}</p>
-                <div className="exp-tags">
-                  {item.tags.map((t) => <span className="exp-tag" key={t}>{t}</span>)}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div data-reveal style={{ textAlign: 'center', margin: '56px 0 8px' }}>
-          <div className="section-eyebrow">Positions of Responsibility</div>
-        </div>
-
-        <div className="exp-list">
-          {POSITIONS.map((item, i) => (
-            <div className="exp-item" key={i} data-reveal style={{ transitionDelay: `${i * 0.1}s` }}>
-              <div className="exp-left-col">
-                <div className="exp-date">{item.date}</div>
-                <div className="exp-company">{item.company}</div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--ink-3)', marginTop: '2px', fontFamily: 'var(--font-mono)' }}>
-                  {item.location}
-                </div>
-              </div>
-              <div>
-                <div className="exp-role">{item.role}</div>
-                <p className="exp-desc">{item.desc}</p>
-                <div className="exp-tags">
-                  {item.tags.map((t) => <span className="exp-tag" key={t}>{t}</span>)}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <div className="h-rule" />
-
-    {/* ─── SHOWCASE ─── */}
-    <section id="work" className="section">
-      <div className="container">
-        <div data-reveal="down" style={{ textAlign: 'center', marginBottom: '8px' }}>
-          <div className="section-eyebrow">Showcase</div>
-          <h2 className="section-big-title">PORTFOLIO SHOWCASE</h2>
-        </div>
-
-        {/* Tab Group */}
-        <div className="showcase-tab-group" data-reveal>
-          {[['projects', 'Projects'], ['techstack', 'Tech Stack'], ['achievements', 'Achievements']].map(([val, label]) => (
-            <button
-              key={val}
-              className={`showcase-tab ${activeTab === val ? 'active' : ''}`}
-              onClick={() => setActiveTab(val)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-
-        {/* Tab: Projects */}
-        {activeTab === 'projects' && (
-          <div className="projects-showcase-wrap">
-            {/* Control Bar: Jump Pills */}
-            <div className="stacked-controls-bar" data-reveal>
-              <div className="stacked-nav-pills">
-                {PROJECTS.map((p, idx) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    className={`stacked-nav-pill ${currentSlide === idx ? 'active' : ''}`}
-                    onClick={() => goToSlide(idx)}
-                  >
-                    <span className="pill-num">0{idx + 1}</span>
-                    <span className="pill-name">{p.title.split('–')[0].split('-')[0].trim()}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Mode: Animated Slide Carousel */}
-            <div
-              className="project-slider-wrapper"
-              onMouseEnter={() => setIsHovered(true)}
-              onMouseLeave={() => setIsHovered(false)}
-            >
-              {/* Floating Left/Right Arrows */}
-              <button
-                type="button"
-                className="slider-floating-arrow prev"
-                onClick={prevSlide}
-                aria-label="Previous Slide"
-                title="Previous Project (Left Arrow)"
-              >
-                ❮
-              </button>
-              <button
-                type="button"
-                className="slider-floating-arrow next"
-                onClick={nextSlide}
-                aria-label="Next Slide"
-                title="Next Project (Right Arrow)"
-              >
-                ❯
-              </button>
-
-              {/* Main Viewport */}
+          <div className="tech-card-grid" data-reveal>
+            {skills.map(({ name, icon: Icon, color }, i) => (
               <div
-                className="slider-main-viewport"
-                onTouchStart={handleTouchStart}
-                onTouchMove={handleTouchMove}
-                onTouchEnd={handleTouchEnd}
+                className="tech-card skill-card"
+                key={name}
+                style={{ transitionDelay: `${(i % 12) * 0.05}s` }}
               >
-                <div
-                  className="slider-track"
-                  style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+                <span className="tech-card-icon">
+                  <Icon size={40} color={color} />
+                </span>
+                <p className="tech-card-name">{name}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="skills-groups" data-reveal>
+            {SKILL_GROUPS.map((group, gi) => (
+              <div className="skills-group" key={group.label} style={{ transitionDelay: `${gi * 0.1}s` }}>
+                <div className="skills-group-label">{group.label}</div>
+                <div className="skills-group-pills">
+                  {group.items.map((s) => (
+                    <span className="tech-pill" key={s}>{s}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="h-rule" />
+
+      {/* ─── EXPERIENCE ─── */}
+      <section className="section">
+        <div className="container">
+          <div data-reveal style={{ textAlign: 'center', marginBottom: '8px' }}>
+            <div className="section-eyebrow">Experience</div>
+            <h2 className="section-big-title">WHERE I'VE WORKED</h2>
+          </div>
+
+          <div className="exp-list">
+            {EXPERIENCE.map((item, i) => (
+              <div className="exp-item" key={i} data-reveal style={{ transitionDelay: `${i * 0.1}s` }}>
+                <div className="exp-left-col">
+                  <div className="exp-date">{item.date}</div>
+                  <div className="exp-company">{item.company}</div>
+                  <div style={{ fontSize: '0.72rem', color: 'var(--ink-3)', marginTop: '2px', fontFamily: 'var(--font-mono)' }}>
+                    {item.location}
+                  </div>
+                </div>
+                <div>
+                  <div className="exp-role">{item.role}</div>
+                  <p className="exp-desc">{item.desc}</p>
+                  <div className="exp-tags">
+                    {item.tags.map((t) => <span className="exp-tag" key={t}>{t}</span>)}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div data-reveal style={{ textAlign: 'center', margin: '56px 0 8px' }}>
+            <div className="section-eyebrow">Positions of Responsibility</div>
+          </div>
+
+          <div className="exp-list">
+            {POSITIONS.map((item, i) => (
+              <div className="exp-item" key={i} data-reveal style={{ transitionDelay: `${i * 0.1}s` }}>
+                <div className="exp-left-col">
+                  <div className="exp-date">{item.date}</div>
+                  <div className="exp-company">{item.company}</div>
+                  <div style={{ fontSize: '0.72rem', color: 'var(--ink-3)', marginTop: '2px', fontFamily: 'var(--font-mono)' }}>
+                    {item.location}
+                  </div>
+                </div>
+                <div>
+                  <div className="exp-role">{item.role}</div>
+                  <p className="exp-desc">{item.desc}</p>
+                  <div className="exp-tags">
+                    {item.tags.map((t) => <span className="exp-tag" key={t}>{t}</span>)}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="h-rule" />
+
+      {/* ─── SHOWCASE ─── */}
+      <section id="work" className="section">
+        <div className="container">
+          <div data-reveal="down" style={{ textAlign: 'center', marginBottom: '8px' }}>
+            <div className="section-eyebrow">Showcase</div>
+            <h2 className="section-big-title">PORTFOLIO SHOWCASE</h2>
+          </div>
+
+          {/* Tab Group */}
+          <div className="showcase-tab-group" data-reveal>
+            {[['projects', 'Projects'], ['techstack', 'Tech Stack'], ['achievements', 'Achievements']].map(([val, label]) => (
+              <button
+                key={val}
+                className={`showcase-tab ${activeTab === val ? 'active' : ''}`}
+                onClick={() => setActiveTab(val)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {/* Tab: Projects */}
+          {activeTab === 'projects' && (
+            <div className="projects-showcase-wrap">
+              {/* Control Bar: Jump Pills */}
+              <div className="stacked-controls-bar" data-reveal>
+                <div className="stacked-nav-pills">
+                  {PROJECTS.map((p, idx) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      className={`stacked-nav-pill ${currentSlide === idx ? 'active' : ''}`}
+                      onClick={() => goToSlide(idx)}
+                    >
+                      <span className="pill-num">0{idx + 1}</span>
+                      <span className="pill-name">{p.title.split('–')[0].split('-')[0].trim()}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Mode: Animated Slide Carousel */}
+              <div
+                className="project-slider-wrapper"
+                onMouseEnter={() => setIsHovered(true)}
+                onMouseLeave={() => setIsHovered(false)}
+              >
+                {/* Floating Left/Right Arrows */}
+                <button
+                  type="button"
+                  className="slider-floating-arrow prev"
+                  onClick={prevSlide}
+                  aria-label="Previous Slide"
+                  title="Previous Project (Left Arrow)"
                 >
-                  {PROJECTS.map((p, i) => {
-                    const isEven = i % 2 === 0;
-                    return (
-                      <div className="slider-slide" key={p.id}>
-                        <div
-                          className={`stacked-card ${isEven ? 'layout-normal' : 'layout-reverse'}`}
-                          onClick={() => setSelectedProj(p)}
-                        >
-                          {/* Header strip */}
-                          <div className="card-stack-header">
-                            <div className="card-stack-header-left">
-                              <span className="card-stack-index">0{i + 1}</span>
-                              <span className="card-stack-mini-title">{p.title}</span>
+                  ❮
+                </button>
+                <button
+                  type="button"
+                  className="slider-floating-arrow next"
+                  onClick={nextSlide}
+                  aria-label="Next Slide"
+                  title="Next Project (Right Arrow)"
+                >
+                  ❯
+                </button>
+
+                {/* Main Viewport */}
+                <div
+                  className="slider-main-viewport"
+                  onTouchStart={handleTouchStart}
+                  onTouchMove={handleTouchMove}
+                  onTouchEnd={handleTouchEnd}
+                >
+                  <div
+                    className="slider-track"
+                    style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+                  >
+                    {PROJECTS.map((p, i) => {
+                      const isEven = i % 2 === 0;
+                      return (
+                        <div className="slider-slide" key={p.id}>
+                          <div
+                            className={`stacked-card ${isEven ? 'layout-normal' : 'layout-reverse'}`}
+                            onClick={() => setSelectedProj(p)}
+                          >
+                            {/* Header strip */}
+                            <div className="card-stack-header">
+                              <div className="card-stack-header-left">
+                                <span className="card-stack-index">0{i + 1}</span>
+                                <span className="card-stack-mini-title">{p.title}</span>
+                              </div>
+                              <div className="card-stack-indicator">
+                                <span>{p.cat}</span>
+                                <span>•</span>
+                                <span style={{ color: p.themeColor }}>CLICK FOR FULL VIEW ↗</span>
+                              </div>
                             </div>
-                            <div className="card-stack-indicator">
-                              <span>{p.cat}</span>
+
+                            <div className="stacked-card-grid">
+                              <div className="stacked-card-content">
+                                <div className="sc-meta-row">
+                                  <div className="sc-icon-badge" style={{ background: p.themeBg, color: p.themeColor }}>
+                                    {p.icon}
+                                  </div>
+                                  <div className="sc-cat-pill">{p.cat}</div>
+                                  <div className="sc-index-counter">0{i + 1} / 0{PROJECTS.length}</div>
+                                </div>
+
+                                <h3 className="sc-title">{p.title}</h3>
+                                {p.subtitle && <p className="sc-subtitle">{p.subtitle}</p>}
+
+                                <div className="sc-desc-box">
+                                  {p.detail.split('\n\n').map((paragraph, pIdx) => (
+                                    <p key={pIdx} className="sc-desc-line">{paragraph}</p>
+                                  ))}
+                                </div>
+
+                                <div className="sc-tags-row">
+                                  {p.stack.map((t) => (
+                                    <span key={t} className="sc-tag-pill">{t}</span>
+                                  ))}
+                                </div>
+
+                                <div className="sc-actions-row">
+                                  {p.link && (
+                                    <a
+                                      href={p.link}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="sc-btn-primary"
+                                      onClick={(e) => e.stopPropagation()}
+                                    >
+                                      <span>Live Demo</span>
+                                      <span className="sc-btn-arrow">↗</span>
+                                    </a>
+                                  )}
+                                  <button
+                                    type="button"
+                                    className="sc-btn-secondary"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setSelectedProj(p);
+                                    }}
+                                  >
+                                    View Details
+                                  </button>
+                                </div>
+                              </div>
+
+                              <div className="stacked-card-visual">
+                                <div className="mockup-window" style={{ '--accent-glow': p.glowColor }}>
+                                  <div className="mockup-titlebar">
+                                    <div className="mockup-dots">
+                                      <span className="mockup-dot red" />
+                                      <span className="mockup-dot yellow" />
+                                      <span className="mockup-dot green" />
+                                    </div>
+                                    <div className="mockup-url">
+                                      {p.mockupUrl || 'https://omify-pearl.vercel.app'}
+                                    </div>
+                                    <div className="mockup-actions">
+                                      <span className="mockup-status-dot" />
+                                      <span>ONLINE</span>
+                                    </div>
+                                  </div>
+                                  <div className="mockup-screen">
+                                    {p.imgComponent ? (
+                                      p.imgComponent
+                                    ) : (
+                                      <img src={p.img} alt={p.title} className="mockup-img" />
+                                    )}
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Progress Bar */}
+                <div className="slider-progress-track">
+                  <div
+                    className="slider-progress-fill"
+                    style={{ width: `${((currentSlide + 1) / PROJECTS.length) * 100}%` }}
+                  />
+                </div>
+
+                {/* Bottom Bar: Dots + Counter + Auto-play toggle */}
+                <div className="slider-bottom-bar">
+                  <div className="slider-dots-group">
+                    {PROJECTS.map((p, idx) => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        className={`slider-dot-btn ${currentSlide === idx ? 'active' : ''}`}
+                        onClick={() => goToSlide(idx)}
+                        aria-label={`Go to slide ${idx + 1}`}
+                      >
+                        <span className="slider-dot-pill" />
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="slider-counter-info">
+                    PROJECT 0{currentSlide + 1} OF 0{PROJECTS.length}
+                  </div>
+
+                  <button
+                    type="button"
+                    className="slider-autoplay-btn"
+                    onClick={() => setIsAutoPlay(!isAutoPlay)}
+                    title="Toggle Auto-Slide Animation"
+                  >
+                    <span>{isAutoPlay ? '⏸ Pause Auto' : '▶ Auto Slide'}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Tab: Tech Stack */}
+          {activeTab === 'techstack' && (
+            <div className="tech-stack-grid" data-stagger>
+              {[
+                { icon: TbSql, color: '#00758F', name: 'SQL (300+)', type: 'Data Analytics' },
+                { icon: SiPowerbi, color: '#F2C811', name: 'Power BI', type: 'Data Visualization' },
+                { icon: SiPython, color: '#3776AB', name: 'Python', type: 'Programming' },
+                { icon: SiPandas, color: '#E70488', name: 'Pandas · NumPy', type: 'Data Science' },
+                { icon: SiFastapi, color: '#009688', name: 'FastAPI', type: 'Backend API' },
+                { icon: SiReact, color: '#61DAFB', name: 'React', type: 'Frontend UI' },
+                { icon: SiFlask, color: '#FFFFFF', name: 'Flask', type: 'Web Backend' },
+                { icon: SiPostgresql, color: '#4169E1', name: 'PostgreSQL', type: 'Relational DB' },
+                { icon: SiMongodb, color: '#47A248', name: 'MongoDB', type: 'NoSQL DB' },
+                { icon: SiDocker, color: '#2496ED', name: 'Docker', type: 'Containers' },
+                { icon: VscAzure, color: '#0078D4', name: 'Microsoft Azure', type: 'Cloud' },
+                { icon: FaBrain, color: '#38BDF8', name: 'Machine Learning', type: 'AI / ML' },
+                { icon: SiOpencv, color: '#5C3EE8', name: 'OpenCV', type: 'Computer Vision' },
+                { icon: SiYolo, color: '#00FFFF', name: 'YOLOv8', type: 'Object Detection' },
+                { icon: SiPytorch, color: '#EE4C2C', name: 'PyTorch', type: 'Deep Learning' },
+                { icon: SiFigma, color: '#F24E1E', name: 'Figma', type: 'Design' },
+                { icon: SiCanva, color: '#00C4CC', name: 'Canva', type: 'Design' },
+                { icon: SiGithub, color: '#FFFFFF', name: 'Git · GitHub', type: 'Version Control' },
+              ].map((t) => {
+                const TechIcon = t.icon;
+                return (
+                  <div className="tech-stack-cell" key={t.name}>
+                    <span className="tech-cell-icon">
+                      {typeof t.icon === 'string' ? t.icon : <TechIcon size={30} color={t.color} />}
+                    </span>
+                    <div className="tech-cell-name">{t.name}</div>
+                    <div className="tech-cell-type">{t.type}</div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Tab: Achievements — 3D Perspective Moving Deck */}
+          {activeTab === 'achievements' && (
+            <div
+              className="ach-3d-stage"
+              tabIndex={0}
+              onMouseEnter={() => setIsAchHovered(true)}
+              onMouseLeave={() => setIsAchHovered(false)}
+              onTouchStart={(e) => {
+                achTouchStartRef.current = e.touches[0].clientX;
+              }}
+              onTouchEnd={(e) => {
+                const diff = achTouchStartRef.current - e.changedTouches[0].clientX;
+                if (diff > 45) nextAchSlide();
+                else if (diff < -45) prevAchSlide();
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowRight') nextAchSlide();
+                if (e.key === 'ArrowLeft') prevAchSlide();
+              }}
+            >
+              <div className="tech-count-eyebrow" data-reveal style={{ textAlign: 'center', marginBottom: '16px' }}>
+                {ACHIEVEMENTS.length} HONORS & RECOGNITIONS · PERSPECTIVE DECK
+              </div>
+
+              <div className="ach-3d-stack-viewport">
+                <div className="ach-3d-stack">
+                  {ACHIEVEMENTS.map((a, i) => {
+                    const AchIcon = a.icon;
+                    const diff = (i - currentAchSlide + ACHIEVEMENTS.length) % ACHIEVEMENTS.length;
+                    return (
+                      <div
+                        className={`ach-3d-card-wrap pos-${diff}`}
+                        key={a.num}
+                        onClick={() => setCurrentAchSlide(i)}
+                        title={`Click to view ${a.title}`}
+                      >
+                        <div className="ach-pro-card">
+                          {/* Header Strip */}
+                          <div className="ach-pro-header">
+                            <div className="ach-pro-header-left">
+                              <span className="ach-pro-index">{a.num}</span>
+                              <span className="ach-pro-mini-title">{a.title}</span>
+                            </div>
+                            <div className="ach-pro-header-right">
+                              <span>{a.org}</span>
                               <span>•</span>
-                              <span style={{ color: p.themeColor }}>CLICK FOR FULL VIEW ↗</span>
+                              <span className="ach-pro-header-badge">{a.metric} ★</span>
                             </div>
                           </div>
 
-                          <div className="stacked-card-grid">
-                            <div className="stacked-card-content">
-                              <div className="sc-meta-row">
-                                <div className="sc-icon-badge" style={{ background: p.themeBg, color: p.themeColor }}>
-                                  {p.icon}
-                                </div>
-                                <div className="sc-cat-pill">{p.cat}</div>
-                                <div className="sc-index-counter">0{i + 1} / 0{PROJECTS.length}</div>
+                          {/* Card Content Body */}
+                          <div className="ach-pro-body">
+                            <div className="ach-pro-top-row">
+                              <div className="ach-pro-icon-box">
+                                <AchIcon size={22} />
                               </div>
-
-                              <h3 className="sc-title">{p.title}</h3>
-                              {p.subtitle && <p className="sc-subtitle">{p.subtitle}</p>}
-
-                              <div className="sc-desc-box">
-                                {p.detail.split('\n\n').map((paragraph, pIdx) => (
-                                  <p key={pIdx} className="sc-desc-line">{paragraph}</p>
-                                ))}
+                              <div className="ach-pro-meta">
+                                <span className="ach-pro-org">
+                                  <span className="ach-pro-dot" />
+                                  {a.org}
+                                </span>
+                                <span className="ach-pro-metric">
+                                  {a.metric}
+                                </span>
                               </div>
-
-                              <div className="sc-tags-row">
-                                {p.stack.map((t) => (
-                                  <span key={t} className="sc-tag-pill">{t}</span>
-                                ))}
-                              </div>
-
-                              <div className="sc-actions-row">
-                                {p.link && (
-                                  <a
-                                    href={p.link}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="sc-btn-primary"
-                                    onClick={(e) => e.stopPropagation()}
-                                  >
-                                    <span>Live Demo</span>
-                                    <span className="sc-btn-arrow">↗</span>
-                                  </a>
-                                )}
-                                <button
-                                  type="button"
-                                  className="sc-btn-secondary"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    setSelectedProj(p);
-                                  }}
-                                >
-                                  View Details
-                                </button>
-                              </div>
+                              <div className="ach-pro-watermark">{a.num}</div>
                             </div>
 
-                            <div className="stacked-card-visual">
-                              <div className="mockup-window" style={{ '--accent-glow': p.glowColor }}>
-                                <div className="mockup-titlebar">
-                                  <div className="mockup-dots">
-                                    <span className="mockup-dot red" />
-                                    <span className="mockup-dot yellow" />
-                                    <span className="mockup-dot green" />
-                                  </div>
-                                  <div className="mockup-url">
-                                    {p.mockupUrl || 'https://omify-pearl.vercel.app'}
-                                  </div>
-                                  <div className="mockup-actions">
-                                    <span className="mockup-status-dot" />
-                                    <span>ONLINE</span>
-                                  </div>
-                                </div>
-                                <div className="mockup-screen">
-                                  {p.imgComponent ? (
-                                    p.imgComponent
-                                  ) : (
-                                    <img src={p.img} alt={p.title} className="mockup-img" />
-                                  )}
-                                </div>
-                              </div>
-                            </div>
+                            <h3 className="ach-pro-title">{a.title}</h3>
+                            <p className="ach-pro-desc">{a.desc}</p>
                           </div>
                         </div>
                       </div>
@@ -1306,420 +1493,275 @@ return (
                 </div>
               </div>
 
-              {/* Progress Bar */}
-              <div className="slider-progress-track">
-                <div
-                  className="slider-progress-fill"
-                  style={{ width: `${((currentSlide + 1) / PROJECTS.length) * 100}%` }}
-                />
-              </div>
+              {/* Bottom Controls */}
+              <div className="ach-controls-bar">
+                <div className="ach-arrows-group">
+                  <button
+                    type="button"
+                    className="ach-arrow-btn"
+                    onClick={prevAchSlide}
+                    title="Previous Achievement"
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    className="ach-arrow-btn"
+                    onClick={nextAchSlide}
+                    title="Next Achievement"
+                  >
+                    →
+                  </button>
+                </div>
 
-              {/* Bottom Bar: Dots + Counter + Auto-play toggle */}
-              <div className="slider-bottom-bar">
-                <div className="slider-dots-group">
-                  {PROJECTS.map((p, idx) => (
+                <div className="ach-dots-group">
+                  {ACHIEVEMENTS.map((a, idx) => (
                     <button
-                      key={p.id}
+                      key={a.num}
                       type="button"
-                      className={`slider-dot-btn ${currentSlide === idx ? 'active' : ''}`}
-                      onClick={() => goToSlide(idx)}
-                      aria-label={`Go to slide ${idx + 1}`}
+                      className={`ach-dot-pill ${currentAchSlide === idx ? 'active' : ''}`}
+                      onClick={() => setCurrentAchSlide(idx)}
+                      title={`Achievement 0${idx + 1}`}
                     >
-                      <span className="slider-dot-pill" />
+                      {currentAchSlide === idx && isAchAutoPlay && !isAchHovered && (
+                        <span className="ach-dot-progress" />
+                      )}
                     </button>
                   ))}
                 </div>
 
-                <div className="slider-counter-info">
-                  PROJECT 0{currentSlide + 1} OF 0{PROJECTS.length}
-                </div>
-
-                <button
-                  type="button"
-                  className="slider-autoplay-btn"
-                  onClick={() => setIsAutoPlay(!isAutoPlay)}
-                  title="Toggle Auto-Slide Animation"
-                >
-                  <span>{isAutoPlay ? '⏸ Pause Auto' : '▶ Auto Slide'}</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Tab: Tech Stack */}
-        {activeTab === 'techstack' && (
-          <div className="tech-stack-grid" data-stagger>
-            {[
-              { icon: TbSql, color: '#00758F', name: 'SQL', type: 'Data Analytics' },
-              { icon: SiPowerbi, color: '#F2C811', name: 'Power BI', type: 'Data Visualization' },
-              { icon: RiFileExcel2Line, color: '#217346', name: 'Excel', type: 'Data Analytics' },
-              { icon: SiPython, color: '#3776AB', name: 'Python', type: 'Programming' },
-              { icon: SiPandas, color: '#E70488', name: 'Pandas · NumPy', type: 'Data Science' },
-              { icon: FaBrain, color: '#38BDF8', name: 'Machine Learning', type: 'AI / ML' },
-              { icon: SiOpencv, color: '#5C3EE8', name: 'OpenCV', type: 'Computer Vision' },
-              { icon: SiYolo, color: '#00FFFF', name: 'YOLOv8', type: 'Object Detection' },
-              { icon: SiPytorch, color: '#EE4C2C', name: 'PyTorch', type: 'Deep Learning' },
-              { icon: SiFigma, color: '#F24E1E', name: 'Figma', type: 'Design' },
-              { icon: SiCanva, color: '#00C4CC', name: 'Canva', type: 'Design' },
-              { icon: SiGithub, color: '#FFFFFF', name: 'Git · GitHub', type: 'Version Control' },
-            ].map((t) => {
-              const TechIcon = t.icon;
-              return (
-                <div className="tech-stack-cell" key={t.name}>
-                  <span className="tech-cell-icon">
-                    {typeof t.icon === 'string' ? t.icon : <TechIcon size={30} color={t.color} />}
-                  </span>
-                  <div className="tech-cell-name">{t.name}</div>
-                  <div className="tech-cell-type">{t.type}</div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-
-        {/* Tab: Achievements — 3D Perspective Moving Deck */}
-        {activeTab === 'achievements' && (
-          <div
-            className="ach-3d-stage"
-            tabIndex={0}
-            onMouseEnter={() => setIsAchHovered(true)}
-            onMouseLeave={() => setIsAchHovered(false)}
-            onTouchStart={(e) => {
-              achTouchStartRef.current = e.touches[0].clientX;
-            }}
-            onTouchEnd={(e) => {
-              const diff = achTouchStartRef.current - e.changedTouches[0].clientX;
-              if (diff > 45) nextAchSlide();
-              else if (diff < -45) prevAchSlide();
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'ArrowRight') nextAchSlide();
-              if (e.key === 'ArrowLeft') prevAchSlide();
-            }}
-          >
-            <div className="tech-count-eyebrow" data-reveal style={{ textAlign: 'center', marginBottom: '16px' }}>
-              {ACHIEVEMENTS.length} HONORS & RECOGNITIONS · PERSPECTIVE DECK
-            </div>
-
-            <div className="ach-3d-stack-viewport">
-              <div className="ach-3d-stack">
-                {ACHIEVEMENTS.map((a, i) => {
-                  const AchIcon = a.icon;
-                  const diff = (i - currentAchSlide + ACHIEVEMENTS.length) % ACHIEVEMENTS.length;
-                  return (
-                    <div
-                      className={`ach-3d-card-wrap pos-${diff}`}
-                      key={a.num}
-                      onClick={() => setCurrentAchSlide(i)}
-                      title={`Click to view ${a.title}`}
-                    >
-                      <div className="ach-pro-card">
-                        {/* Header Strip */}
-                        <div className="ach-pro-header">
-                          <div className="ach-pro-header-left">
-                            <span className="ach-pro-index">{a.num}</span>
-                            <span className="ach-pro-mini-title">{a.title}</span>
-                          </div>
-                          <div className="ach-pro-header-right">
-                            <span>{a.org}</span>
-                            <span>•</span>
-                            <span className="ach-pro-header-badge">{a.metric} ★</span>
-                          </div>
-                        </div>
-
-                        {/* Card Content Body */}
-                        <div className="ach-pro-body">
-                          <div className="ach-pro-top-row">
-                            <div className="ach-pro-icon-box">
-                              <AchIcon size={22} />
-                            </div>
-                            <div className="ach-pro-meta">
-                              <span className="ach-pro-org">
-                                <span className="ach-pro-dot" />
-                                {a.org}
-                              </span>
-                              <span className="ach-pro-metric">
-                                {a.metric}
-                              </span>
-                            </div>
-                            <div className="ach-pro-watermark">{a.num}</div>
-                          </div>
-
-                          <h3 className="ach-pro-title">{a.title}</h3>
-                          <p className="ach-pro-desc">{a.desc}</p>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Bottom Controls */}
-            <div className="ach-controls-bar">
-              <div className="ach-arrows-group">
-                <button
-                  type="button"
-                  className="ach-arrow-btn"
-                  onClick={prevAchSlide}
-                  title="Previous Achievement"
-                >
-                  ←
-                </button>
-                <button
-                  type="button"
-                  className="ach-arrow-btn"
-                  onClick={nextAchSlide}
-                  title="Next Achievement"
-                >
-                  →
-                </button>
-              </div>
-
-              <div className="ach-dots-group">
-                {ACHIEVEMENTS.map((a, idx) => (
-                  <button
-                    key={a.num}
-                    type="button"
-                    className={`ach-dot-pill ${currentAchSlide === idx ? 'active' : ''}`}
-                    onClick={() => setCurrentAchSlide(idx)}
-                    title={`Achievement 0${idx + 1}`}
-                  >
-                    {currentAchSlide === idx && isAchAutoPlay && !isAchHovered && (
-                      <span className="ach-dot-progress" />
-                    )}
-                  </button>
-                ))}
-              </div>
-
-                            <div className="ach-counter-badge" title="Active Slide">
-                <span className="ach-counter-current">0{currentAchSlide + 1}</span>
-                <span className="ach-counter-sep">/</span>
-                <span className="ach-counter-total">0{ACHIEVEMENTS.length}</span>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-    </section>
-
-    <div className="h-rule" />
-
-    {/* ─── CONTACT ─── */}
-    <section id="contact" className="contact-section">
-      <div className="container">
-        <div data-reveal style={{ textAlign: 'center', marginBottom: '60px' }}>
-          <div className="section-eyebrow">Contact</div>
-          <h2 className="section-big-title">LET'S CONNECT</h2>
-        </div>
-
-        <div className="contact-grid">
-          {/* Left */}
-          <div data-reveal="left">
-            <p className="contact-big">
-              Let's build<br />something<br /><span className="red">great.</span>
-            </p>
-
-            <div className="contact-detail-rows">
-              <a href={`mailto:${EMAIL}`} className="c-row">
-                <span className="c-label">Email</span>
-                <span className="c-val">{EMAIL}</span>
-                <span className="c-arrow">→</span>
-              </a>
-              <a href={`tel:${PHONE}`} className="c-row">
-                <span className="c-label">Phone</span>
-                <span className="c-val">{PHONE}</span>
-                <span className="c-arrow">→</span>
-              </a>
-              <a href={LINKEDIN} target="_blank" rel="noreferrer" className="c-row">
-                <span className="c-label">LinkedIn</span>
-                <span className="c-val">om-soni-407789317</span>
-                <span className="c-arrow">→</span>
-              </a>
-              <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="c-row">
-                <span className="c-label">Instagram</span>
-                <span className="c-val">@__om_soni__08</span>
-                <span className="c-arrow">→</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Right: Form */}
-          <div data-reveal="right">
-            <form className="contact-form" onSubmit={handleSubmit}>
-              <div className="cf-field">
-                <label>Your Name</label>
-                <input type="text" placeholder="Alex Johnson" value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })} required />
-              </div>
-              <div className="cf-field">
-                <label>Email</label>
-                <input type="email" placeholder="alex@company.com" value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })} required />
-              </div>
-              <div className="cf-field">
-                <label>Topic</label>
-                <select value={form.topic} onChange={(e) => setForm({ ...form, topic: e.target.value })}>
-                  <option>Data Analytics</option>
-                  <option>AI / Data Science</option>
-                  <option>Machine Learning</option>
-                  <option>Internship / Job Offer</option>
-                  <option>Hackathon Collab</option>
-                  <option>Other</option>
-                </select>
-              </div>
-              <div className="cf-field" style={{ borderBottom: 'none' }}>
-                <label>Message</label>
-                <textarea placeholder="Tell me about your project or opportunity..."
-                  value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} required />
-              </div>
-              <button type="submit" className="cf-submit" disabled={sending}>
-                {sending ? 'Sending…' : 'Send Message'}
-                <span className="cf-submit-arrow">{sending ? '⏳' : '→'}</span>
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    {/* ─── FOOTER ─── */}
-    <footer className="footer">
-      <div className="container footer-inner">
-        <span className="footer-copy">© 2026 Om Soni — Data Analytics · AI &amp; Data Science</span>
-        <button className="footer-top-btn" onClick={() => scrollTo('home')}>↑ BACK TO TOP</button>
-      </div>
-    </footer>
-
-    {/* ─── ABOUT DETAIL PANEL ─── */}
-    {aboutOpen && (
-      <div className="about-panel-overlay" onClick={() => setAboutOpen(false)}>
-        <div className="about-panel" onClick={(e) => e.stopPropagation()}>
-          <button className="panel-back-btn" onClick={() => setAboutOpen(false)}>
-            ← Back
-          </button>
-
-          <div className="panel-title-wrap">
-            <h2 className="panel-title">
-              About Myself<span className="panel-cursor" />
-            </h2>
-          </div>
-
-          <div className="panel-body">
-            <p className="panel-para">
-              I'm currently a <strong>B.Tech AI & Data Science student</strong> at Samrat Ashok Technological Institute, Vidisha (M.P.), maintaining a <strong>GPA of 8.10/10.0</strong>. My focus is on <strong>data analytics</strong> — using SQL, Power BI, Excel and Python to turn raw, messy data into clear, decision-ready insights.
-            </p>
-            <p className="panel-para">
-              That interest in structured, evidence-based problem-solving extends into <strong>AI and machine learning</strong>, where I've worked hands-on with Python, Pandas, NumPy, and computer-vision tooling to build and support real-world ML systems.
-            </p>
-            <p className="panel-para">
-              I've competed at national level — won at <strong>Smart India Hackathon 2025</strong>, achieved <strong>All-India Rank 19 at IIT Bombay's E-Summit</strong>, earned a <strong>Cummins Scholarship</strong> (top 32 of 5,000+ students), and served twice at the <strong>NCC All India Thal Sainik Camp</strong>.
-            </p>
-            <p className="panel-para">
-              Outside of data work, I lead the Graphic Design team for E-Cell S.A.T.I., creating visual assets for national entrepreneurship competitions.
-            </p>
-
-            <div className="panel-info-grid">
-              <div className="panel-info-cell">
-                <div className="panel-info-key">Degree</div>
-                <div className="panel-info-val">B.Tech AI & Data Science</div>
-              </div>
-              <div className="panel-info-cell">
-                <div className="panel-info-key">College</div>
-                <div className="panel-info-val">SATI Vidisha, M.P.</div>
-              </div>
-              <div className="panel-info-cell">
-                <div className="panel-info-key">GPA</div>
-                <div className="panel-info-val">8.10 / 10.0</div>
-              </div>
-              <div className="panel-info-cell">
-                <div className="panel-info-key">Batch</div>
-                <div className="panel-info-val">2023 – 2027</div>
-              </div>
-              <div className="panel-info-cell">
-                <div className="panel-info-key">Location</div>
-                <div className="panel-info-val">Narmadapuram / Vidisha, M.P.</div>
-              </div>
-              <div className="panel-info-cell">
-                <div className="panel-info-key">Email</div>
-                <div className="panel-info-val">
-                  <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-                </div>
-              </div>
-              <div className="panel-info-cell">
-                <div className="panel-info-key">LinkedIn</div>
-                <div className="panel-info-val">
-                  <a href={LINKEDIN} target="_blank" rel="noreferrer">om-soni-407789317</a>
-                </div>
-              </div>
-              <div className="panel-info-cell">
-                <div className="panel-info-key">Instagram</div>
-                <div className="panel-info-val">
-                  <a href={INSTAGRAM} target="_blank" rel="noreferrer">@__om_soni__08</a>
+                <div className="ach-counter-badge" title="Active Slide">
+                  <span className="ach-counter-current">0{currentAchSlide + 1}</span>
+                  <span className="ach-counter-sep">/</span>
+                  <span className="ach-counter-total">0{ACHIEVEMENTS.length}</span>
                 </div>
               </div>
             </div>
-          </div>
-
-          <div className="panel-footer">
-            <a href={RESUME_URL} download className="download-btn">
-              <span>⬇</span> Download Resume
-            </a>
-          </div>
-        </div>
-      </div>
-    )}
-
-    {/* ─── PROJECT MODAL ─── */}
-    {selectedProj && (
-      <div className="modal-overlay" onClick={() => setSelectedProj(null)}>
-        <div className="modal-box" onClick={(e) => e.stopPropagation()}>
-          <button className="modal-close" onClick={() => setSelectedProj(null)}>✕</button>
-
-          {selectedProj.imgComponent ? (
-            <div style={{ width: '100%', height: '300px', overflow: 'hidden' }}>
-              {selectedProj.imgComponent}
-            </div>
-          ) : (
-            <img className="modal-img" src={selectedProj.img} alt={selectedProj.title} />
           )}
+        </div>
+      </section>
 
-          <div className="modal-body">
-            <div className="modal-cat">{selectedProj.cat}</div>
-            <h2 className="modal-title">{selectedProj.title}</h2>
-            <p className="modal-desc" style={{ whiteSpace: 'pre-line' }}>{selectedProj.detail}</p>
-            <div className="modal-stack-wrap">
-              {selectedProj.stack.map((t) => <span className="m-tag" key={t}>{t}</span>)}
-            </div>
-            <div className="modal-actions">
-              {selectedProj.link && (
-                <a
-                  href={selectedProj.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="m-btn-primary"
-                  style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
-                >
-                  Live Demo ↗
+      <div className="h-rule" />
+
+      {/* ─── CONTACT ─── */}
+      <section id="contact" className="contact-section">
+        <div className="container">
+          <div data-reveal style={{ textAlign: 'center', marginBottom: '60px' }}>
+            <div className="section-eyebrow">Contact</div>
+            <h2 className="section-big-title">LET'S CONNECT</h2>
+          </div>
+
+          <div className="contact-grid">
+            {/* Left */}
+            <div data-reveal="left">
+              <p className="contact-big">
+                Let's build<br />something<br /><span className="red">great.</span>
+              </p>
+
+              <div className="contact-detail-rows">
+                <a href={`mailto:${EMAIL}`} className="c-row">
+                  <span className="c-label">Email</span>
+                  <span className="c-val">{EMAIL}</span>
+                  <span className="c-arrow">→</span>
                 </a>
-              )}
-              <button className="m-btn-ghost" onClick={() => setSelectedProj(null)}>
-                Close
-              </button>
+                <a href={`tel:${PHONE}`} className="c-row">
+                  <span className="c-label">Phone</span>
+                  <span className="c-val">{PHONE}</span>
+                  <span className="c-arrow">→</span>
+                </a>
+                <a href={LINKEDIN} target="_blank" rel="noreferrer" className="c-row">
+                  <span className="c-label">LinkedIn</span>
+                  <span className="c-val">om-soni-407789317</span>
+                  <span className="c-arrow">→</span>
+                </a>
+                <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="c-row">
+                  <span className="c-label">Instagram</span>
+                  <span className="c-val">@__om_soni__08</span>
+                  <span className="c-arrow">→</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Right: Form */}
+            <div data-reveal="right">
+              <form className="contact-form" onSubmit={handleSubmit}>
+                <div className="cf-field">
+                  <label>Your Name</label>
+                  <input type="text" placeholder="Alex Johnson" value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })} required />
+                </div>
+                <div className="cf-field">
+                  <label>Email</label>
+                  <input type="email" placeholder="alex@company.com" value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })} required />
+                </div>
+                <div className="cf-field">
+                  <label>Topic</label>
+                  <select value={form.topic} onChange={(e) => setForm({ ...form, topic: e.target.value })}>
+                    <option>Data Analytics</option>
+                    <option>AI / Data Science</option>
+                    <option>Machine Learning</option>
+                    <option>Internship / Job Offer</option>
+                    <option>Hackathon Collab</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div className="cf-field" style={{ borderBottom: 'none' }}>
+                  <label>Message</label>
+                  <textarea placeholder="Tell me about your project or opportunity..."
+                    value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} required />
+                </div>
+                <button type="submit" className="cf-submit" disabled={sending}>
+                  {sending ? 'Sending…' : 'Send Message'}
+                  <span className="cf-submit-arrow">{sending ? '⏳' : '→'}</span>
+                </button>
+              </form>
             </div>
           </div>
         </div>
-      </div>
-    )}
+      </section>
 
-    {/* ─── TOAST ─── */}
-    {toast.show && (
-      <div className={`toast ${toast.success ? 'toast-success' : 'toast-error'}`}>
-        <span className={`toast-dot ${toast.success ? '' : 'toast-dot-error'}`} />
-        {toast.msg}
-      </div>
-    )}
-  </>
-);
+      {/* ─── FOOTER ─── */}
+      <footer className="footer">
+        <div className="container footer-inner">
+          <div className="footer-brand-row">
+            <button type="button" className="footer-logo-btn" onClick={() => scrollTo('home')} aria-label="Scroll to top">
+              <Logo size={38} />
+            </button>
+            <span className="footer-copy">© 2026 Om Soni — Data Analytics · AI &amp; Data Science</span>
+          </div>
+          <button className="footer-top-btn" onClick={() => scrollTo('home')}>↑ BACK TO TOP</button>
+        </div>
+      </footer>
+
+      {/* ─── ABOUT DETAIL PANEL ─── */}
+      {aboutOpen && (
+        <div className="about-panel-overlay" onClick={() => setAboutOpen(false)}>
+          <div className="about-panel" onClick={(e) => e.stopPropagation()}>
+            <button className="panel-back-btn" onClick={() => setAboutOpen(false)}>
+              ← Back
+            </button>
+
+            <div className="panel-title-wrap">
+              <h2 className="panel-title">
+                About Myself<span className="panel-cursor" />
+              </h2>
+            </div>
+
+            <div className="panel-body">
+              <p className="panel-para">
+                I'm currently a <strong>B.Tech AI & Data Science student</strong> at Samrat Ashok Technological Institute, Vidisha (M.P.), maintaining a <strong>GPA of 8.10/10.0</strong>. My focus is on <strong>data analytics</strong> and <strong>AI engineering</strong> — using SQL (300+ queries solved), Power BI, Python, Pandas, PostgreSQL, and MongoDB to turn raw data into clear, decision-ready insights.
+              </p>
+              <p className="panel-para">
+                Through internships at <strong>QSpiders (JNTU Hyderabad)</strong>, <strong>Trident Group</strong>, and <strong>New Vision Pvt. Ltd.</strong>, I've built analytics pipelines, interactive Power BI dashboards, FastAPI services, and Dockerized AI systems like <strong>Manifest</strong>, <strong>RoadEye</strong>, and <strong>MediKey</strong>.
+              </p>
+              <p className="panel-para">
+                I've competed at national level — won at <strong>Smart India Hackathon 2025</strong>, achieved <strong>All-India Rank 19 at IIT Bombay's E-Summit</strong>, earned a <strong>Cummins Scholarship</strong> (top 32 of 5,000+ students), and served twice at the <strong>NCC All India Thal Sainik Camp</strong>.
+              </p>
+              <p className="panel-para">
+                Outside of data work, I lead the Graphic Design team for E-Cell S.A.T.I., creating visual assets for national entrepreneurship competitions.
+              </p>
+
+              <div className="panel-info-grid">
+                <div className="panel-info-cell">
+                  <div className="panel-info-key">Degree</div>
+                  <div className="panel-info-val">B.Tech AI & Data Science</div>
+                </div>
+                <div className="panel-info-cell">
+                  <div className="panel-info-key">College</div>
+                  <div className="panel-info-val">SATI Vidisha, M.P.</div>
+                </div>
+                <div className="panel-info-cell">
+                  <div className="panel-info-key">GPA</div>
+                  <div className="panel-info-val">8.10 / 10.0</div>
+                </div>
+                <div className="panel-info-cell">
+                  <div className="panel-info-key">Batch</div>
+                  <div className="panel-info-val">2023 – 2027</div>
+                </div>
+                <div className="panel-info-cell">
+                  <div className="panel-info-key">Location</div>
+                  <div className="panel-info-val">Narmadapuram / Vidisha, M.P.</div>
+                </div>
+                <div className="panel-info-cell">
+                  <div className="panel-info-key">Email</div>
+                  <div className="panel-info-val">
+                    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                  </div>
+                </div>
+                <div className="panel-info-cell">
+                  <div className="panel-info-key">LinkedIn</div>
+                  <div className="panel-info-val">
+                    <a href={LINKEDIN} target="_blank" rel="noreferrer">om-soni-407789317</a>
+                  </div>
+                </div>
+                <div className="panel-info-cell">
+                  <div className="panel-info-key">Instagram</div>
+                  <div className="panel-info-val">
+                    <a href={INSTAGRAM} target="_blank" rel="noreferrer">@__om_soni__08</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="panel-footer">
+              <a href={RESUME_URL} download="Om_Soni_Resume.pdf" className="download-btn">
+                <span>⬇</span> Download Resume
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─── PROJECT MODAL ─── */}
+      {selectedProj && (
+        <div className="modal-overlay" onClick={() => setSelectedProj(null)}>
+          <div className="modal-box" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close" onClick={() => setSelectedProj(null)}>✕</button>
+
+            {selectedProj.imgComponent ? (
+              <div style={{ width: '100%', height: '300px', overflow: 'hidden' }}>
+                {selectedProj.imgComponent}
+              </div>
+            ) : (
+              <img className="modal-img" src={selectedProj.img} alt={selectedProj.title} />
+            )}
+
+            <div className="modal-body">
+              <div className="modal-cat">{selectedProj.cat}</div>
+              <h2 className="modal-title">{selectedProj.title}</h2>
+              <p className="modal-desc" style={{ whiteSpace: 'pre-line' }}>{selectedProj.detail}</p>
+              <div className="modal-stack-wrap">
+                {selectedProj.stack.map((t) => <span className="m-tag" key={t}>{t}</span>)}
+              </div>
+              <div className="modal-actions">
+                {selectedProj.link && (
+                  <a
+                    href={selectedProj.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="m-btn-primary"
+                    style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                  >
+                    Live Demo ↗
+                  </a>
+                )}
+                <button className="m-btn-ghost" onClick={() => setSelectedProj(null)}>
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─── TOAST ─── */}
+      {toast.show && (
+        <div className={`toast ${toast.success ? 'toast-success' : 'toast-error'}`}>
+          <span className={`toast-dot ${toast.success ? '' : 'toast-dot-error'}`} />
+          {toast.msg}
+        </div>
+      )}
+    </>
+  );
 }

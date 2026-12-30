@@ -792,7 +792,7 @@ b:hover::after {
   top: 0;
   left: 0;
   right: 0;
-  height: 56px;
+  height: 68px;
   z-index: 500;
   border-bottom: 1px solid transparent;
   transition: background 0.4s ease, border-color 0.4s ease;
@@ -817,7 +817,8 @@ b:hover::after {
 .nav-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+  cursor: pointer;
   font-family: var(--font-ui);
   font-weight: 700;
   font-size: 0.85rem;
@@ -840,17 +841,17 @@ b:hover::after {
   transform: scale(1.05);
 }
 
-/* OM cursive line drawing animation */
+/* OM monogram line drawing animation */
 .om-path {
-  stroke-dasharray: 200;
-  stroke-dashoffset: 200;
-  animation: drawOm 2.5s cubic-bezier(0.65, 0, 0.35, 1) forwards,
-    omGlowPulse 4s ease-in-out 2.5s infinite alternate;
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: drawOm 1.8s cubic-bezier(0.65, 0, 0.35, 1) forwards,
+    omGlowPulse 4s ease-in-out 1.8s infinite alternate;
 }
 
 @keyframes drawOm {
   0% {
-    stroke-dashoffset: 200;
+    stroke-dashoffset: 260;
     opacity: 0;
   }
 
@@ -866,11 +867,11 @@ b:hover::after {
 
 @keyframes omGlowPulse {
   0% {
-    filter: drop-shadow(0 0 2px rgba(197, 158, 89, 0.3));
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.12));
   }
 
   100% {
-    filter: drop-shadow(0 0 8px rgba(249, 229, 150, 0.6));
+    filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.42));
   }
 }
 
@@ -3748,6 +3749,9 @@ b:hover::after {
 }
 
 .mobile-nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   font-family: var(--font-display);
   font-size: 1.6rem;
   letter-spacing: 0.06em;
@@ -4266,15 +4270,24 @@ b:hover::after {
     font-size: 0.75rem;
   }
 
-  .nav-brand-icon {
-    display: none;
+  .nav {
+    height: 60px;
+  }
+
+  .nav-brand {
+    gap: 10px;
+  }
+
+  .nav-brand-icon svg {
+    height: 32px;
+    width: auto;
   }
 
   /* hide logo SVG to save space */
 
   /* Hero */
   .hero-fluid-inner {
-    padding: 72px 14px 28px;
+    padding: 84px 14px 28px;
   }
 
   .hero-main-name {
@@ -4478,6 +4491,7 @@ b:hover::after {
 
 .slider-track {
   display: flex;
+  align-items: stretch;
   width: 100%;
   transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
@@ -4487,6 +4501,7 @@ b:hover::after {
   flex: 0 0 100%;
   min-width: 100%;
   width: 100%;
+  display: flex;
   box-sizing: border-box;
 }
 
@@ -4494,6 +4509,10 @@ b:hover::after {
   position: relative !important;
   top: 0 !important;
   margin-bottom: 0 !important;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
   border-radius: 26px;
   transform: none !important;
   filter: none !important;
@@ -4622,7 +4641,7 @@ b:hover::after {
 
 .slider-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #3b82f6, #06b6d4, #22c55e);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.45), #ffffff);
   transition: width 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   border-radius: 2px;
 }
@@ -4699,10 +4718,11 @@ b:hover::after {
 /* Card Body Grid */
 .stacked-card-grid {
   display: grid;
+  flex: 1;
   grid-template-columns: 1.05fr 1fr;
   gap: 36px;
   align-items: center;
-  padding: 34px 40px 38px;
+  padding: 34px 74px 38px;
 }
 
 .layout-reverse .stacked-card-grid {
@@ -4734,10 +4754,11 @@ b:hover::after {
   width: 38px;
   height: 38px;
   border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
 }
 
@@ -4948,10 +4969,10 @@ b:hover::after {
 }
 
 .mockup-screen {
-  aspect-ratio: 16/10;
+  aspect-ratio: 16/9;
   width: 100%;
   overflow: hidden;
-  background: #000;
+  background: #090a0d;
   position: relative;
   display: flex;
   align-items: center;
@@ -4961,8 +4982,8 @@ b:hover::after {
 .mockup-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top;
+  object-fit: contain;
+  object-position: center;
   transition: transform 0.7s var(--ease-expo);
 }
 
@@ -4975,7 +4996,7 @@ b:hover::after {
   .stacked-card-grid {
     grid-template-columns: 1fr !important;
     gap: 24px;
-    padding: 24px 22px 28px;
+    padding: 26px 56px 30px;
   }
   .layout-reverse .stacked-card-content {
     order: 1 !important;
@@ -6115,5 +6136,41 @@ html, body {
   .section-big-title {
     font-size: clamp(2.4rem, 11vw, 3.8rem);
     letter-spacing: 0.02em;
+  }
+}
+
+/* Brand Logo Placements (Intro & Footer) */
+.intro-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.footer-brand-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-logo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.footer-logo-btn:hover {
+  transform: scale(1.08);
+}
+
+@media (max-width: 480px) {
+  .intro-logo-wrap svg {
+    height: 44px;
+    width: auto;
   }
 }
