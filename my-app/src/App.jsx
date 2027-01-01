@@ -26,6 +26,10 @@ import {
   FaRocket,
   FaGraduationCap,
   FaAward,
+  FaDiagramProject,
+  FaRoad,
+  FaShieldHalved,
+  FaMusic,
 } from 'react-icons/fa6';
 
 /* Custom SVG icons for Power BI and Canva (exact official brand marks) */
@@ -303,11 +307,12 @@ const PROJECTS = [
     cat: 'Personal Project · 2026',
     stack: ['React', 'Konva · Yjs', 'FastAPI', 'Gemini Vision', 'OpenCV', 'PostgreSQL', 'Docker'],
     img: manifestImg,
-    icon: '📐',
-    themeColor: '#fb923c',
-    themeBg: 'rgba(249, 115, 22, 0.15)',
-    glowColor: 'rgba(249, 115, 22, 0.25)',
-    mockupUrl: 'https://manifest-board.app',
+    link: 'https://menifest-real-time-collaborative.onrender.com',
+    icon: FaDiagramProject,
+    themeColor: '#ffffff',
+    themeBg: 'rgba(255, 255, 255, 0.06)',
+    glowColor: 'rgba(255, 255, 255, 0.12)',
+    mockupUrl: 'https://menifest-real-time-collaborative.onrender.com',
     detail: '• Built a real-time collaborative whiteboard turning hand-drawn diagrams into validated SQL schemas using React, Konva, and Yjs WebSockets with mobile touch, CNN ink snapping (NumPy), OCR (Tesseract.js), and photo-to-diagram conversion via OpenCV & Gemini Vision.\n\n• Engineered a FastAPI backend that infers keys and 1:N / N:M tables, validates SQL via execution, and answers natural-language queries; deployed with Docker on PostgreSQL (Neon).',
   },
   {
@@ -318,11 +323,12 @@ const PROJECTS = [
     stack: ['YOLOv8', 'Python', 'OpenCV', 'PyTorch', 'Flask', 'Google OAuth'],
     img: project1Img,
     imgComponent: <PotholeUI />,
-    icon: '🛣️',
-    themeColor: '#22d3ee',
-    themeBg: 'rgba(6, 182, 212, 0.15)',
-    glowColor: 'rgba(6, 182, 212, 0.25)',
-    mockupUrl: 'https://roadeye-ai.gov.in/live',
+    link: 'https://roadeye-frontend.onrender.com',
+    icon: FaRoad,
+    themeColor: '#ffffff',
+    themeBg: 'rgba(255, 255, 255, 0.06)',
+    glowColor: 'rgba(255, 255, 255, 0.12)',
+    mockupUrl: 'https://roadeye-frontend.onrender.com',
     detail: '• Built a real-time web platform using YOLOv8, Python, OpenCV, and PyTorch to detect potholes from images, video, and webcam feeds with centroid-based tracking to eliminate duplicate detections.\n\n• Integrated automated reporting with location and severity details, Google OAuth, an analytics dashboard, and email-based complaint routing to municipal authorities.',
   },
   {
@@ -332,11 +338,12 @@ const PROJECTS = [
     cat: 'SUNHACKS 2025 · Hack With India · Aug 2025',
     stack: ['Blockchain', 'Encryption', 'React', 'Data Security'],
     img: project2Img,
-    icon: '🔐',
-    themeColor: '#60a5fa',
-    themeBg: 'rgba(59, 130, 246, 0.15)',
-    glowColor: 'rgba(59, 130, 246, 0.25)',
-    mockupUrl: 'https://medikey.chain/records',
+    link: 'https://health-lock-nine.vercel.app',
+    icon: FaShieldHalved,
+    themeColor: '#ffffff',
+    themeBg: 'rgba(255, 255, 255, 0.06)',
+    glowColor: 'rgba(255, 255, 255, 0.12)',
+    mockupUrl: 'https://health-lock-nine.vercel.app',
     detail: '• Developed a secure health record management system for the medical department using blockchain technology to store and protect patient data with immutable, decentralized ledger entries.\n\n• Implemented end-to-end encryption, ensuring only authorized personnel can access sensitive patient records, eliminating data tampering risks and ensuring privacy compliance.',
   },
   {
@@ -346,11 +353,11 @@ const PROJECTS = [
     cat: 'Personal Project · 2025',
     stack: ['React', 'Machine Learning', 'MusicBrainz API', 'Audio Streaming', 'Clustering'],
     img: omifyImg,
-    link: 'https://omify-pearl.vercel.app/',
-    icon: '🎵',
-    themeColor: '#4ade80',
-    themeBg: 'rgba(34, 197, 94, 0.15)',
-    glowColor: 'rgba(34, 197, 94, 0.25)',
+    link: 'https://omify-pearl.vercel.app',
+    icon: FaMusic,
+    themeColor: '#ffffff',
+    themeBg: 'rgba(255, 255, 255, 0.06)',
+    glowColor: 'rgba(255, 255, 255, 0.12)',
     mockupUrl: 'https://omify-pearl.vercel.app',
     detail: '• Built a personal Spotify-inspired music streaming web app hosting a self-curated library of my 1,098 favorite songs, featuring full playback, playlist creation, and search functionality.\n\n• Added ML recommendations: song clustering, daily mixes from the last 10 days of listening, and new-release suggestions via the MusicBrainz API.',
   },
@@ -1233,11 +1240,11 @@ export default function App() {
                     style={{ transform: `translateX(-${currentSlide * 100}%)` }}
                   >
                     {PROJECTS.map((p, i) => {
-                      const isEven = i % 2 === 0;
-                      return (
-                        <div className="slider-slide" key={p.id}>
-                          <div
-                            className={`stacked-card ${isEven ? 'layout-normal' : 'layout-reverse'}`}
+                    const ProjIcon = p.icon;
+                    return (
+                      <div className="slider-slide" key={p.id}>
+                        <div
+                          className="stacked-card layout-reverse"
                             onClick={() => setSelectedProj(p)}
                           >
                             {/* Header strip */}
@@ -1257,8 +1264,8 @@ export default function App() {
                               <div className="stacked-card-content">
                                 <div className="sc-meta-row">
                                   <div className="sc-icon-badge" style={{ background: p.themeBg, color: p.themeColor }}>
-                                    {p.icon}
-                                  </div>
+                                  <ProjIcon size={18} />
+                                </div>
                                   <div className="sc-cat-pill">{p.cat}</div>
                                   <div className="sc-index-counter">0{i + 1} / 0{PROJECTS.length}</div>
                                 </div>
