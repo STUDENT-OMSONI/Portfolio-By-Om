@@ -1319,9 +1319,16 @@ export default function App() {
                                       <span className="mockup-dot yellow" />
                                       <span className="mockup-dot green" />
                                     </div>
-                                    <div className="mockup-url">
-                                      {p.mockupUrl || 'https://omify-pearl.vercel.app'}
-                                    </div>
+                                    <a
+                                      href={p.link || p.mockupUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="mockup-url"
+                                      onClick={(e) => e.stopPropagation()}
+                                      title={`Open ${p.title}`}
+                                    >
+                                      {p.mockupUrl}
+                                    </a>
                                     <div className="mockup-actions">
                                       <span className="mockup-status-dot" />
                                       <span>ONLINE</span>
