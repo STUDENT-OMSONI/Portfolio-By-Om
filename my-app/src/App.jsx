@@ -75,6 +75,7 @@ import project2Img from './assets/project2.png';
 import project3Img from './assets/project3.png';
 import omifyImg from './assets/omify.png';
 import manifestImg from './assets/manifest.png';
+import roadeyeImg from './assets/roadeye.jpg';
 import './App.css';
 
 /* ─── CUSTOM POTHOLE UI (REPLACING IMAGE) ─── */
@@ -321,8 +322,7 @@ const PROJECTS = [
     subtitle: 'AI Pothole Detection Using Machine Learning',
     cat: 'Smart India Hackathon 2025 · Dec 2025',
     stack: ['YOLOv8', 'Python', 'OpenCV', 'PyTorch', 'Flask', 'Google OAuth'],
-    img: project1Img,
-    imgComponent: <PotholeUI />,
+    img: roadeyeImg,
     link: 'https://roadeye-frontend.onrender.com',
     icon: FaRoad,
     themeColor: '#ffffff',
