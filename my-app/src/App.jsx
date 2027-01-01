@@ -76,6 +76,7 @@ import project3Img from './assets/project3.png';
 import omifyImg from './assets/omify.png';
 import manifestImg from './assets/manifest.png';
 import roadeyeImg from './assets/roadeye.jpg';
+import ThreeScene from './ThreeScene';
 import './App.css';
 
 /* ─── CUSTOM POTHOLE UI (REPLACING IMAGE) ─── */
@@ -851,6 +852,9 @@ export default function App() {
       `}</style>
 
 
+
+      {/* ─── 3D SCROLL-DRIVEN WEBGL SANCTUARY ─── */}
+      <ThreeScene />
 
       {/* INTRO */}
       {!introShown && <IntroScreen onDone={() => setIntroShown(true)} />}

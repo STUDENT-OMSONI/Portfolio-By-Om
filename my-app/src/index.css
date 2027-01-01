@@ -976,10 +976,11 @@ b:hover::after {
   min-height: 650px;
   width: 100%;
   position: relative;
+  z-index: 2;
   overflow: hidden;
   display: flex;
   align-items: center;
-  background: #000000;
+  background: transparent;
   padding: 0;
 }
 
@@ -1514,7 +1515,8 @@ b:hover::after {
    ABOUT â€” BIG TITLE + ID CARD
    ============================================================ */
 .about-section {
-  background: #000;
+  background: transparent;
+  z-index: 2;
   padding: 100px 0 80px;
   position: relative;
   overflow: hidden;
@@ -2036,8 +2038,9 @@ b:hover::after {
    ============================================================ */
 .section {
   padding: 100px 0;
-  background: #000;
+  background: transparent;
   position: relative;
+  z-index: 2;
 }
 
 .sc-bottom {
@@ -2814,7 +2817,9 @@ b:hover::after {
    CONTACT
    ============================================================ */
 .contact-section {
-  background: #000;
+  background: transparent;
+  position: relative;
+  z-index: 2;
   padding: 100px 0;
 }
 
@@ -3005,7 +3010,10 @@ b:hover::after {
 .footer {
   border-top: 1px solid var(--border);
   padding: 28px 0;
-  background: #000;
+  background: rgba(3, 4, 6, 0.72);
+  backdrop-filter: blur(10px);
+  position: relative;
+  z-index: 2;
 }
 
 .footer-inner {
@@ -3267,7 +3275,9 @@ b:hover::after {
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   padding: 14px 0;
-  background: #000;
+  background: rgba(3, 4, 6, 0.58);
+  backdrop-filter: blur(10px);
+  z-index: 2;
   position: relative;
   /* Fade edges: left side fades in (left â†’ right), right fades out */
   -webkit-mask-image: linear-gradient(to right,
@@ -6184,4 +6194,34 @@ html, body {
     height: 44px;
     width: auto;
   }
+}
+/* ============================================================
+   THREE.JS 3D SCROLL-DRIVEN WEBGL WORLD (KAGE-INSPIRED)
+   ============================================================ */
+.three-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+.three-bg-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 28% 48%,
+    rgba(3, 4, 6, 0.42) 0%,
+    rgba(3, 4, 6, 0.22) 44%,
+    rgba(3, 4, 6, 0.72) 100%
+  );
+}
+
+.h-rule {
+  position: relative;
+  z-index: 2;
 }
